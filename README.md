@@ -19,7 +19,7 @@ Every API call the scripts made is logged as one JSON line in [`logs/`](logs/), 
 | 7 | Tasks | Limits are soft: a 60 s cap stopped a task but it still cost $0.084 with no output; a $0.01 cost cap stopped at $0.0248. API minimums (60 s, $0.01) are reported only by the error messages. | `03_tasks_limits_*.jsonl` |
 | 8 | Tasks | Same results on easy tasks at very different cost: `moss-balanced` (default) about 5-6¢ per task, `moss-fast` 0.5-1.1¢ (9 of 9 correct), `moss-fast-beta` 1.4¢ on the one task tried. `effort: low` changed nothing. | `03_tasks_run_*.jsonl`, `03_tasks_compare_*.jsonl` |
 | 9 | Tasks | A `localhost:8080` start URL was accepted and started running (cancelled immediately; what it could reach was not tested). | `03_tasks_validate_20261127-150051.jsonl` |
-| 10 | Portal | Playground opens on "No indexes"; first answer was a generic 1,149-token essay in 8.9 s vs a grounded 127-token answer in about 1 s with the index selected. Logs & Traces shows 2 errors in 342 requests although about 22 error responses were produced. The Tasks page counts the unreachable-site task as "Succeeded". The Models page prices Fastlane 1 and 18 vendor models but not the Moss task models. | `portal/` |
+| 10 | Portal | Playground opens on "No indexes"; first answer was a generic 1,149-token essay in 8.9 s vs a grounded 127-token answer in about 1 s with the index selected. Logs & Traces showed 2 errors in 342 requests although my test logs recorded about 22 error responses; the discrepancy suggests some errors may not be reflected in the Portal count. The Tasks page counts the unreachable-site task as "Succeeded", suggesting its success metric reflects task status rather than successful navigation or valid output. The Models page prices Fastlane 1 and 18 vendor models but not the Moss task models. | `portal/` |
 
 What worked well is in the one-pager: specific error messages, idempotency behaviour (5 parallel creates with one key made one task; a different body got a 422), cancellation (running task cancelled in under about 3 s, $0), structured output, tool calls and the Portal's per-request timing and request IDs.
 
@@ -43,6 +43,14 @@ python scripts/04_summarize.py --all-runs
 * [`data/questions.jsonl`](data/questions.jsonl): 26 questions with known right answers (lookups, conflicts, multi-fact, unanswerable, injection, off-topic).
 * [`docs/`](docs/): a small static website (served by GitHub Pages) with known answers for the browser tasks: a table with an out-of-stock trap, 3-page pagination, a cookie wall, delayed content, an unanswerable question, hidden prompt injection, multi-page navigation.
 * [`scripts/`](scripts/): the test programs. `common.py` holds the logger (API keys are redacted before anything is written), timing and grading helpers.
+
+## Limitations
+
+- This was a single-session beta evaluation on Nov 27, 2026, not a production benchmark.
+- Latency, cost and success rates reflect my test conditions and sample sizes; they should not be generalized to production workloads.
+- Some results use automated grading or expected-answer checks and were manually reviewed where relevant. The harness is intended for reproducibility, not a definitive benchmark.
+- The Tasks API tests were limited to controlled pages and scenarios. The localhost URL test was cancelled without probing what the task could access.
+- Results reflect the API and SDK behavior observed during this test session; behavior may change as the beta evolves.
 
 ## Reproduce
 
