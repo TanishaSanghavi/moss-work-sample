@@ -1,0 +1,7 @@
+{"ts": "2026-11-27T19:10:03.917+00:00", "script": "01_build_index", "section": "index", "name": "list_before", "ok": true, "indexes": ["product-search-context"]}
+{"ts": "2026-11-27T19:10:10.555+00:00", "script": "01_build_index", "section": "index", "name": "create_index", "ok": true, "total_ms": 6623.2, "n_docs": 30, "result": "<builtins.MutationResult object at 0x0000017DC4C59340>"}
+{"ts": "2026-11-27T19:10:10.657+00:00", "script": "01_build_index", "section": "index", "name": "get_index", "ok": true, "info": "<builtins.IndexInfo object at 0x0000017DC4C29DF0>"}
+{"ts": "2026-11-27T19:10:17.320+00:00", "script": "01_build_index", "section": "index", "name": "load_index", "ok": true, "total_ms": 6647.2}
+{"ts": "2026-11-27T19:10:17.325+00:00", "script": "01_build_index", "section": "index", "name": "direct_query", "ok": true, "query": "return window for boots", "total_ms": 3.7, "top": [["kb-010", 0.195], ["kb-001", 0.08], ["kb-029", 0.058]]}
+{"ts": "2026-11-27T19:10:17.329+00:00", "script": "01_build_index", "section": "index", "name": "direct_query", "ok": true, "query": "shipping to Australia", "total_ms": 3.3, "top": [["kb-004", 0.729], ["kb-003", 0.555], ["kb-022", 0.331]]}
+{"ts": "2026-11-27T19:10:17.333+00:00", "script": "01_build_index", "section": "index", "name": "direct_query", "ok": true, "query": "Ridgeline 3 weight", "total_ms": 3.5, "top": [["kb-007", 0.778], ["kb-006", 0.547], ["kb-020", 0.222]]}
